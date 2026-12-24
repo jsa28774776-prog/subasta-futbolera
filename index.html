@@ -102,10 +102,62 @@
       font-weight: bold;
     }
 
+    .pos-banner {
+      margin-top: 26px;
+      background: linear-gradient(90deg, #163b27, #23593b, #163b27);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+
+    .session-box {
+      background: #0a1a11;
+      border: 1px solid #234c35;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .session-box label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .rounds-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .round-option {
+      background: #132b1e;
+      color: var(--text);
+      border: 1px solid #27563c;
+      padding: 9px 8px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .round-option.active {
+      background: var(--accent);
+      color: #041d0f;
+      border-color: var(--accent);
+    }
+
     .mystery-card {
       width: 174px;
       height: 224px;
-      margin: 28px auto 12px;
+      margin: 14px auto 12px;
       background: linear-gradient(145deg, #1b3a28, #0c1f14);
       border: 3px solid var(--gold);
       border-radius: 14px;
@@ -224,6 +276,7 @@
     .btn-bid { background: var(--accent); color: #052010; }
     .btn-bid:hover:not(:disabled) { background: var(--accent-dark); color: white; }
     .btn-pass { background: #263d30; color: var(--text); grid-column: span 3; margin-top: 4px; }
+    .btn-finish { background: #3b2612; color: var(--gold); border: 1px solid #7a5224; grid-column: span 3; font-size: 0.85rem; padding: 9px; }
     .btn-start { background: var(--gold); color: #1b1400; width: 100%; font-size: 1.05rem; padding: 14px; margin-bottom: 8px; }
     .btn-secondary { background: #1e422f; color: var(--text); width: 100%; font-size: 0.98rem; padding: 12px; }
 
@@ -402,18 +455,31 @@
         <div class="card-name">???</div>
         <div class="card-ovr">OVR ??</div>
       </div>
-      <h2 style="margin-bottom: 8px;">Elige el modo de juego</h2>
-      <p style="color: var(--muted); font-size: 0.88rem; margin-bottom: 14px;">
-        Salen <strong>6 cartas misteriosas</strong> con <strong>$1.000M</strong> cada uno. ¡Adivina la silueta y cuidado con el troll!
+      <h2 style="margin-bottom: 8px;">Configura tu sesión</h2>
+      <p style="color: var(--muted); font-size: 0.88rem; margin-bottom: 12px;">
+        Elige cuántas rondas quieren jugar antes de abrir la subasta.
       </p>
+
+      <div class="session-box">
+        <label>⏱️ Duración de la sesión</label>
+        <div class="rounds-grid">
+          <button type="button" class="round-option" data-rounds="6" onclick="selectRounds(6)">6 rondas (Rápida)</button>
+          <button type="button" class="round-option" data-rounds="12" onclick="selectRounds(12)">12 rondas (Media)</button>
+          <button type="button" class="round-option active" data-rounds="22" onclick="selectRounds(22)">22 rondas (11 vs 11)</button>
+          <button type="button" class="round-option" data-rounds="0" onclick="selectRounds(0)">♾️ Libre (Sin límite)</button>
+        </div>
+      </div>
+
       <button class="btn-start" onclick="startGame('2p')">👥 2 Jugadores (Mismo celular/PC)</button>
       <button class="btn-secondary" onclick="startGame('bot')">🤖 Jugar solo contra Bot</button>
     </div>
 
     <!-- Pantalla de Juego -->
     <div class="auction-card hidden" id="game-screen">
-      <div class="round-badge" id="round-text">Ronda 1 / 6</div>
+      <div class="round-badge" id="round-text">Ronda 1 / 22</div>
       <div class="turn-badge" id="turn-text">Turno: J1</div>
+
+      <div class="pos-banner" id="pos-banner">PUJA POR: DELANTERO 9</div>
 
       <div class="mystery-card" id="mystery-card">
         <img class="mystery-img hidden-silhouette" id="player-visual" alt="Jugador misterioso" />
@@ -435,6 +501,7 @@
         <button class="btn-bid" id="bid-50" onclick="makeBid(50)">+$50M</button>
         <button class="btn-bid" id="bid-100" onclick="makeBid(100)">+$100M</button>
         <button class="btn-pass" onclick="passTurn()">❌ No pujo más (Cerrar puja)</button>
+        <button class="btn-finish" onclick="endGame()">🏁 Finalizar sesión y ver ganador</button>
       </div>
     </div>
 
@@ -442,10 +509,10 @@
     <div class="auction-card hidden" id="end-screen">
       <h2 id="winner-title" style="color: var(--gold); margin-bottom: 10px;">¡Fin de la Subasta!</h2>
       <div class="results-list" id="results-list"></div>
-      <button class="btn-start" style="margin-top: 16px;" onclick="backToMenu()">🔄 Nueva Partida</button>
+      <button class="btn-start" style="margin-top: 16px;" onclick="backToMenu()">🔄 Nueva Sesión</button>
     </div>
 
-    <div class="log" id="game-log">Elige un modo para empezar la subasta.</div>
+    <div class="log" id="game-log">Elige una sesión y un modo para empezar.</div>
 
     <!-- Sección 11 Editable 4-3-3 -->
     <div class="lineups-section">
@@ -520,8 +587,9 @@
   </div>
 
   <script>
-    const INITIAL_BUDGET = 1000; // $1.000M por equipo
-    const TROLL_CHANCE = 0.45;   // 45% de probabilidad de giro troll
+    const INITIAL_BUDGET = 1000;
+    const TROLL_CHANCE = 0.45;
+    let selectedRounds = 22;
 
     const POS_LABELS = {
       POR: "Arquero",
@@ -537,57 +605,26 @@
       DC: "Delantero 9"
     };
 
-    // Sube estas imágenes a la carpeta img/ en tu repo de GitHub
     const PLAYERS_POOL = [
-      {
-        pos: "DC",
-        silhouetteImg: "img/maradona.jpg",
-        clue: "Silueta oscura: ¿el 10 eterno o un humo?",
-        tags: ["Silueta", "Subasta"],
-        real: { name: "Diego Maradona", ovr: 97, img: "img/maradona.jpg", isTroll: false },
-        troll: { name: "Mariano Díaz", ovr: 68, img: "img/mariano.jpg", isTroll: true }
-      },
-      {
-        pos: "EI",
-        silhouetteImg: "img/messi.jpg",
-        clue: "Silueta oscura: zurda mágica... ¿o paquete?",
-        tags: ["Silueta", "Subasta"],
-        real: { name: "Lionel Messi", ovr: 93, img: "img/messi.jpg", isTroll: false },
-        troll: { name: "Eden Hazard (2022)", ovr: 69, img: "img/hazard.jpg", isTroll: true }
-      },
-      {
-        pos: "ED",
-        silhouetteImg: "img/mbappe.jpg",
-        clue: "Silueta oscura: velocidad de Champions...",
-        tags: ["Silueta", "Subasta"],
-        real: { name: "Kylian Mbappé", ovr: 91, img: "img/mbappe.jpg", isTroll: false },
-        troll: { name: "Mario Balotelli", ovr: 72, img: "img/balotelli.jpg", isTroll: true }
-      },
-      {
-        pos: "POR",
-        silhouetteImg: "img/karius.jpg",
-        clue: "Silueta oscura: titular en final europea...",
-        tags: ["Silueta", "Portería"],
-        real: { name: "Iker Casillas", ovr: 92, img: "img/casillas.jpg", isTroll: false },
-        troll: { name: "Loris Karius", ovr: 64, img: "img/karius.jpg", isTroll: true }
-      },
-      {
-        pos: "DFCI",
-        silhouetteImg: "img/maldini.jpg",
-        clue: "Silueta oscura: muralla defensiva... ¿o troleo?",
-        tags: ["Silueta", "Defensa"],
-        real: { name: "Paolo Maldini", ovr: 94, img: "img/maldini.jpg", isTroll: false },
-        troll: { name: "Harry Maguire", ovr: 67, img: "img/maguire.jpg", isTroll: true }
-      },
-      {
-        pos: "MCD",
-        silhouetteImg: "img/busquets.jpg",
-        clue: "Silueta oscura: el reloj del mediocampo...",
-        tags: ["Silueta", "Mediocampo"],
-        real: { name: "Sergio Busquets", ovr: 89, img: "img/busquets.jpg", isTroll: false },
-        troll: { name: "Tiémoué Bakayoko", ovr: 66, img: "img/bakayoko.jpg", isTroll: true }
-      }
+      { pos: "DC", silhouetteImg: "img/maradona.jpg", clue: "Silueta oscura: ¿el 10 eterno o un humo?", tags: ["Silueta", "Subasta"], real: { name: "Diego Maradona", ovr: 97, img: "img/maradona.jpg", isTroll: false }, troll: { name: "Mariano Díaz", ovr: 68, img: "img/mariano.jpg", isTroll: true } },
+      { pos: "EI", silhouetteImg: "img/messi.jpg", clue: "Silueta oscura: zurda mágica... ¿o paquete?", tags: ["Silueta", "Subasta"], real: { name: "Lionel Messi", ovr: 93, img: "img/messi.jpg", isTroll: false }, troll: { name: "Eden Hazard (2022)", ovr: 69, img: "img/hazard.jpg", isTroll: true } },
+      { pos: "ED", silhouetteImg: "img/mbappe.jpg", clue: "Silueta oscura: velocidad de Champions...", tags: ["Silueta", "Subasta"], real: { name: "Kylian Mbappé", ovr: 91, img: "img/mbappe.jpg", isTroll: false }, troll: { name: "Mario Balotelli", ovr: 72, img: "img/balotelli.jpg", isTroll: true } },
+      { pos: "POR", silhouetteImg: "img/karius.jpg", clue: "Silueta oscura: titular en final europea...", tags: ["Silueta", "Portería"], real: { name: "Iker Casillas", ovr: 92, img: "img/casillas.jpg", isTroll: false }, troll: { name: "Loris Karius", ovr: 64, img: "img/karius.jpg", isTroll: true } },
+      { pos: "DFCI", silhouetteImg: "img/maldini.jpg", clue: "Silueta oscura: muralla defensiva... ¿o troleo?", tags: ["Silueta", "Defensa"], real: { name: "Paolo Maldini", ovr: 94, img: "img/maldini.jpg", isTroll: false }, troll: { name: "Harry Maguire", ovr: 67, img: "img/maguire.jpg", isTroll: true } },
+      { pos: "DFCD", silhouetteImg: "img/ramos.jpg", clue: "Silueta oscura: central con gol en el 93...", tags: ["Silueta", "Defensa"], real: { name: "Sergio Ramos", ovr: 91, img: "img/ramos.jpg", isTroll: false }, troll: { name: "Phil Jones", ovr: 63, img: "img/jones.jpg", isTroll: true } },
+      { pos: "LI", silhouetteImg: "img/marcelo.jpg", clue: "Silueta oscura: caños y magia en la banda...", tags: ["Silueta", "Lateral"], real: { name: "Marcelo", ovr: 90, img: "img/marcelo.jpg", isTroll: false }, troll: { name: "Junior Firpo", ovr: 68, img: "img/firpo.jpg", isTroll: true } },
+      { pos: "LD", silhouetteImg: "img/cafu.jpg", clue: "Silueta oscura: pulmón incansable por derecha...", tags: ["Silueta", "Lateral"], real: { name: "Cafú", ovr: 93, img: "img/cafu.jpg", isTroll: false }, troll: { name: "Douglas", ovr: 61, img: "img/douglas.jpg", isTroll: true } },
+      { pos: "MCD", silhouetteImg: "img/busquets.jpg", clue: "Silueta oscura: el reloj del mediocampo...", tags: ["Silueta", "Mediocampo"], real: { name: "Sergio Busquets", ovr: 89, img: "img/busquets.jpg", isTroll: false }, troll: { name: "Tiémoué Bakayoko", ovr: 66, img: "img/bakayoko.jpg", isTroll: true } },
+      { pos: "MCI", silhouetteImg: "img/modric.jpg", clue: "Silueta oscura: exterior de lujo y Balón de Oro...", tags: ["Silueta", "Mediocampo"], real: { name: "Luka Modrić", ovr: 91, img: "img/modric.jpg", isTroll: false }, troll: { name: "André Gomes", ovr: 69, img: "img/gomes.jpg", isTroll: true } },
+      { pos: "MCE", silhouetteImg: "img/zidane.jpg", clue: "Silueta oscura: volea eterna en Glasgow...", tags: ["Silueta", "Mediocampo"], real: { name: "Zinedine Zidane", ovr: 96, img: "img/zidane.jpg", isTroll: false }, troll: { name: "Donny van de Beek", ovr: 68, img: "img/vandebeek.jpg", isTroll: true } }
     ];
+
+    function selectRounds(rounds) {
+      selectedRounds = rounds;
+      document.querySelectorAll(".round-option").forEach(btn => {
+        btn.classList.toggle("active", Number(btn.dataset.rounds) === rounds);
+      });
+    }
 
     function fallbackSvg(label) {
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect width="200" height="200" fill="#1b3a28"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#ffd54f" font-size="64">⚽</text><text x="50%" y="84%" dominant-baseline="middle" text-anchor="middle" fill="#f1f8f4" font-size="16" font-family="sans-serif">${label}</text></svg>`;
@@ -611,22 +648,28 @@
       return [...arr].sort(() => Math.random() - 0.5);
     }
 
+    function buildDeck(totalRounds) {
+      const count = totalRounds === 0 ? 44 : totalRounds;
+      const deck = [];
+      while (deck.length < count) {
+        deck.push(...shuffle(PLAYERS_POOL));
+      }
+      return deck.slice(0, count);
+    }
+
     function backToMenu() {
       document.getElementById("end-screen").classList.add("hidden");
       document.getElementById("game-screen").classList.add("hidden");
       document.getElementById("start-screen").classList.remove("hidden");
-      setLog("Elige un modo para empezar la subasta.");
+      setLog("Elige una sesión y un modo para empezar.");
     }
 
     function startGame(mode) {
-      const deck = shuffle(PLAYERS_POOL);
-      while (deck.length < 6) deck.push(PLAYERS_POOL[deck.length % PLAYERS_POOL.length]);
-
       state = {
         mode,
         round: 0,
-        maxRounds: 6,
-        deck: deck.slice(0, 6),
+        maxRounds: selectedRounds,
+        deck: buildDeck(selectedRounds),
         bid: 50,
         leader: null,
         turn: "p1",
@@ -669,11 +712,13 @@
     }
 
     function nextRound() {
-      if (state.round >= state.maxRounds) return endGame();
+      if (state.maxRounds > 0 && state.round >= state.maxRounds) return endGame();
+      if (state.round >= state.deck.length) state.deck.push(...shuffle(PLAYERS_POOL));
 
       revealing = false;
       const cardData = state.deck[state.round];
-      const posLabel = POS_LABELS[cardData.pos] || cardData.pos;
+      const posLabel = (POS_LABELS[cardData.pos] || cardData.pos).toUpperCase();
+      const posNice = POS_LABELS[cardData.pos] || cardData.pos;
       const isTrollOutcome = Math.random() < TROLL_CHANCE;
       cardData.activeOutcome = isTrollOutcome ? cardData.troll : cardData.real;
 
@@ -686,20 +731,22 @@
 
       const visual = document.getElementById("player-visual");
       visual.classList.add("hidden-silhouette");
-      attachImageFallback(visual, posLabel);
+      attachImageFallback(visual, posNice);
       visual.src = cardData.silhouetteImg;
 
+      document.getElementById("pos-banner").textContent = `PUJA POR: ${posLabel}`;
       document.getElementById("player-name").textContent = "???";
       document.getElementById("player-ovr").textContent = "OVR ??";
-      document.getElementById("round-text").textContent = `Ronda ${state.round + 1} / ${state.maxRounds}`;
+      document.getElementById("round-text").textContent =
+        state.maxRounds > 0 ? `Ronda ${state.round + 1} / ${state.maxRounds}` : `Ronda ${state.round + 1} (Libre)`;
       document.getElementById("player-clue").textContent = `"${cardData.clue}"`;
       document.getElementById("player-tags").innerHTML =
-        `<span class="tag pos-highlight">${posLabel}</span>` +
+        `<span class="tag pos-highlight">${posNice}</span>` +
         cardData.tags.map(t => `<span class="tag">${t}</span>`).join("");
 
       updateUI();
       const opener = state.turn === "p1" ? "Jugador 1" : (state.mode === "2p" ? "Jugador 2" : "Bot");
-      setLog(`¡Subasta de ${posLabel}! Abre la puja ${opener}.`);
+      setLog(`¡Puja por ${posNice}! Abre la puja ${opener}.`);
 
       if (state.mode === "bot" && state.turn === "p2") setTimeout(botDecision, 1000);
     }
@@ -761,7 +808,7 @@
     function revealCard() {
       revealing = true;
       const cardData = state.deck[state.round];
-      const posLabel = POS_LABELS[cardData.pos] || cardData.pos;
+      const posNice = POS_LABELS[cardData.pos] || cardData.pos;
       const outcome = cardData.activeOutcome;
       const winner = state.leader;
 
@@ -783,10 +830,10 @@
       const winnerLabel = winner === "p1" ? "JUGADOR 1" : (state.mode === "2p" ? "JUGADOR 2" : "BOT");
       if (outcome.isTroll) {
         card.classList.add("troll-reveal");
-        setLog(`😂 ¡TROLEO (${posLabel})! Era ${outcome.name} (OVR ${outcome.ovr}). Se lo llevó ${winnerLabel} por $${state.bid}M.`);
+        setLog(`😂 ¡TROLEO (${posNice})! Era ${outcome.name} (OVR ${outcome.ovr}). Se lo llevó ${winnerLabel} por $${state.bid}M.`);
       } else {
         card.classList.add("crack-reveal");
-        setLog(`🔥 ¡CRACK (${posLabel})! Era ${outcome.name} (OVR ${outcome.ovr}). ¡Fichaje de ${winnerLabel} por $${state.bid}M!`);
+        setLog(`🔥 ¡CRACK (${posNice})! Era ${outcome.name} (OVR ${outcome.ovr}). ¡Fichaje de ${winnerLabel} por $${state.bid}M!`);
       }
 
       updateUI();
@@ -818,7 +865,7 @@
         </div>
       `).join("");
 
-      setLog("¡Partida terminada! Graba las mejores reacciones para TikTok/Reels.");
+      setLog("¡Sesión terminada! Graba las mejores reacciones para TikTok/Reels.");
     }
 
     function setLog(msg) {
