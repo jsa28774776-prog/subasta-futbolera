@@ -30,51 +30,45 @@
 
     .container {
       width: 100%;
-      max-width: 520px;
+      max-width: 540px;
       display: flex;
       flex-direction: column;
       gap: 14px;
     }
 
-    header {
-      text-align: center;
-      padding: 8px 0;
-    }
-
-    header h1 {
-      font-size: 1.7rem;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-
+    header { text-align: center; padding: 6px 0; }
+    header h1 { font-size: 1.7rem; color: var(--accent); text-transform: uppercase; letter-spacing: 1px; }
     header p { color: var(--muted); font-size: 0.9rem; }
 
-    /* Marcador de presupuestos */
     .scoreboard {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
     }
 
     .player-box {
       background: var(--card);
-      border: 1px solid #1e422f;
-      border-radius: 10px;
+      border: 2px solid #1e422f;
+      border-radius: 12px;
       padding: 10px;
       text-align: center;
+      transition: all 0.2s;
+    }
+
+    .player-box.active-turn {
+      border-color: var(--accent);
+      box-shadow: 0 0 12px rgba(0, 230, 118, 0.3);
     }
 
     .player-box.active-leader {
       border-color: var(--gold);
-      box-shadow: 0 0 10px rgba(255, 213, 79, 0.25);
+      box-shadow: 0 0 14px rgba(255, 213, 79, 0.35);
     }
 
-    .player-box .name { font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
-    .player-box .money { font-size: 1rem; font-weight: bold; color: var(--accent); }
-    .player-box .squad-count { font-size: 0.72rem; color: var(--gold); margin-top: 2px; }
+    .player-box .name { font-size: 0.85rem; color: var(--muted); font-weight: bold; }
+    .player-box .money { font-size: 1.2rem; font-weight: 800; color: var(--accent); }
+    .player-box .squad-count { font-size: 0.78rem; color: var(--gold); margin-top: 2px; }
 
-    /* Tarjeta de subasta */
     .auction-card {
       background: var(--card);
       border: 2px solid #224f37;
@@ -96,33 +90,85 @@
       font-weight: bold;
     }
 
-    .timer-badge {
+    .turn-badge {
       position: absolute;
       top: 12px;
       right: 12px;
-      background: #2b1d1d;
+      background: #2b2410;
       color: var(--gold);
-      font-size: 0.85rem;
+      font-size: 0.78rem;
       padding: 4px 10px;
       border-radius: 20px;
       font-weight: bold;
     }
 
-    .silhouette {
-      width: 90px;
-      height: 90px;
-      margin: 22px auto 10px;
-      background: #0a1810;
-      border: 2px dashed var(--accent);
+    /* Carta misteriosa / Silueta */
+    .mystery-card {
+      width: 150px;
+      height: 195px;
+      margin: 26px auto 12px;
+      background: linear-gradient(145deg, #1b3a28, #0c1f14);
+      border: 3px solid var(--gold);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.5s ease, border-color 0.3s;
+    }
+
+    .mystery-card.troll-reveal {
+      border-color: var(--danger);
+      background: linear-gradient(145deg, #3b1212, #1a0808);
+      transform: scale(1.06);
+    }
+
+    .mystery-card.crack-reveal {
+      border-color: var(--accent);
+      background: linear-gradient(145deg, #123b22, #071c10);
+      transform: scale(1.06);
+    }
+
+    .mystery-img {
+      width: 96px;
+      height: 96px;
       border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(255,255,255,0.2);
+      background: #08120c;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 2.5rem;
+      font-size: 3rem;
+      transition: filter 0.6s ease;
+    }
+
+    .mystery-img.hidden-silhouette {
+      filter: brightness(0) contrast(200%) drop-shadow(0 0 6px var(--gold));
+    }
+
+    .card-name {
+      margin-top: 10px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .card-ovr {
+      margin-top: 4px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      padding: 2px 10px;
+      border-radius: 12px;
+      background: rgba(0,0,0,0.45);
+      color: var(--gold);
     }
 
     .clue {
-      font-size: 1rem;
+      font-size: 0.98rem;
       margin: 8px 0;
       color: var(--text);
       font-weight: 600;
@@ -131,9 +177,9 @@
     .tags {
       display: flex;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .tag {
@@ -152,10 +198,9 @@
     }
 
     .current-bid-box .label { font-size: 0.78rem; color: var(--muted); }
-    .current-bid-box .amount { font-size: 1.8rem; font-weight: 800; color: var(--gold); }
-    .current-bid-box .leader { font-size: 0.85rem; color: var(--accent); margin-top: 2px; }
+    .current-bid-box .amount { font-size: 1.9rem; font-weight: 800; color: var(--gold); }
+    .current-bid-box .leader { font-size: 0.88rem; color: var(--accent); margin-top: 2px; }
 
-    /* Botones de puja */
     .controls {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -173,28 +218,27 @@
     }
 
     button:active { transform: scale(0.96); }
-    button:disabled { opacity: 0.4; cursor: not-allowed; }
+    button:disabled { opacity: 0.35; cursor: not-allowed; }
 
     .btn-bid { background: var(--accent); color: #052010; }
     .btn-bid:hover:not(:disabled) { background: var(--accent-dark); color: white; }
     .btn-pass { background: #263d30; color: var(--text); grid-column: span 3; margin-top: 4px; }
-    .btn-start { background: var(--gold); color: #1b1400; width: 100%; font-size: 1.1rem; padding: 14px; }
+    .btn-start { background: var(--gold); color: #1b1400; width: 100%; font-size: 1.05rem; padding: 14px; margin-bottom: 8px; }
+    .btn-secondary { background: #1e422f; color: var(--text); width: 100%; font-size: 0.98rem; padding: 12px; }
 
-    /* Log / Eventos */
     .log {
       background: #0a1a11;
       border-radius: 10px;
       padding: 10px 12px;
-      font-size: 0.82rem;
+      font-size: 0.85rem;
       color: var(--muted);
-      min-height: 44px;
+      min-height: 46px;
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
     }
 
-    /* Pantalla de anuncio / donación (lista para monetizar) */
     .monetization-bar {
       background: #0e1e15;
       border: 1px dashed #2e5d43;
@@ -203,7 +247,6 @@
       text-align: center;
       font-size: 0.8rem;
       color: var(--muted);
-      margin-top: 6px;
     }
 
     .donate-btn {
@@ -220,244 +263,299 @@
 
     .hidden { display: none !important; }
     .results-list { text-align: left; margin-top: 12px; font-size: 0.88rem; }
-    .results-list div { padding: 6px 0; border-bottom: 1px solid #1e422f; }
+    .results-list div { padding: 8px 0; border-bottom: 1px solid #1e422f; }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
       <h1>⚽ Subasta Futbolera</h1>
-      <p>Gana las mejores estrellas con $100M y supera a los bots</p>
+      <p>¿Será un crack mundial... o un troleo épico? 😱</p>
     </header>
 
-    <!-- Presupuestos -->
     <div class="scoreboard">
-      <div class="player-box" id="box-you">
-        <div class="name">TÚ</div>
-        <div class="money" id="money-you">$100M</div>
-        <div class="squad-count" id="count-you">0 jugadores</div>
+      <div class="player-box" id="box-p1">
+        <div class="name" id="name-p1">JUGADOR 1</div>
+        <div class="money" id="money-p1">$100M</div>
+        <div class="squad-count" id="count-p1">0 jugadores</div>
       </div>
-      <div class="player-box" id="box-bot1">
-        <div class="name">BOT MADRID</div>
-        <div class="money" id="money-bot1">$100M</div>
-        <div class="squad-count" id="count-bot1">0 jugadores</div>
-      </div>
-      <div class="player-box" id="box-bot2">
-        <div class="name">BOT BARÇA</div>
-        <div class="money" id="money-bot2">$100M</div>
-        <div class="squad-count" id="count-bot2">0 jugadores</div>
+      <div class="player-box" id="box-p2">
+        <div class="name" id="name-p2">JUGADOR 2</div>
+        <div class="money" id="money-p2">$100M</div>
+        <div class="squad-count" id="count-p2">0 jugadores</div>
       </div>
     </div>
 
     <!-- Pantalla de Inicio -->
     <div class="auction-card" id="start-screen">
-      <div class="silhouette">🏆</div>
-      <h2 style="margin-bottom: 8px;">¿Listo para pujar?</h2>
-      <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 16px;">
-        Saldrán <strong>5 futbolistas misteriosos</strong>. El valor real (Media OVR) se revela al cerrar cada puja. ¡No te quedes sin presupuesto!
+      <div class="mystery-card">
+        <div class="mystery-img">🕵️</div>
+        <div class="card-name">???</div>
+        <div class="card-ovr">OVR ??</div>
+      </div>
+      <h2 style="margin-bottom: 8px;">Elige el modo de juego</h2>
+      <p style="color: var(--muted); font-size: 0.88rem; margin-bottom: 14px;">
+        Salen <strong>6 cartas misteriosas</strong>. Algunas pistas engañan: ¡puedes ganar a una leyenda o llevarte un paquete!
       </p>
-      <button class="btn-start" onclick="startGame()">🔥 Iniciar Subasta</button>
+      <button class="btn-start" onclick="startGame('2p')">👥 2 Jugadores (Mismo celular/PC)</button>
+      <button class="btn-secondary" onclick="startGame('bot')">🤖 Jugar solo contra Bot</button>
     </div>
 
     <!-- Pantalla de Juego -->
     <div class="auction-card hidden" id="game-screen">
-      <div class="round-badge" id="round-text">Ronda 1 / 5</div>
-      <div class="timer-badge" id="timer-text">⏱ 10s</div>
-      <div class="silhouette" id="player-icon">❓</div>
-      <div class="clue" id="player-clue">Pista del jugador...</div>
+      <div class="round-badge" id="round-text">Ronda 1 / 6</div>
+      <div class="turn-badge" id="turn-text">Turno: J1</div>
+
+      <div class="mystery-card" id="mystery-card">
+        <div class="mystery-img hidden-silhouette" id="player-visual">❓</div>
+        <div class="card-name" id="player-name">???</div>
+        <div class="card-ovr" id="player-ovr">OVR ??</div>
+      </div>
+
+      <div class="clue" id="player-clue">Pista misteriosa...</div>
       <div class="tags" id="player-tags"></div>
 
       <div class="current-bid-box">
         <div class="label">Puja actual</div>
         <div class="amount" id="current-bid">$10M</div>
-        <div class="leader" id="current-leader">Esperando primera oferta...</div>
+        <div class="leader" id="current-leader">Sin ofertas todavía</div>
       </div>
 
-      <div class="controls">
-        <button class="btn-bid" id="bid-5" onclick="userBid(5)">+$5M</button>
-        <button class="btn-bid" id="bid-10" onclick="userBid(10)">+$10M</button>
-        <button class="btn-bid" id="bid-20" onclick="userBid(20)">+$20M</button>
-        <button class="btn-pass" onclick="passRound()">Pasar (Esperar al próximo)</button>
+      <div class="controls" id="controls-area">
+        <button class="btn-bid" id="bid-5" onclick="makeBid(5)">+$5M</button>
+        <button class="btn-bid" id="bid-10" onclick="makeBid(10)">+$10M</button>
+        <button class="btn-bid" id="bid-20" onclick="makeBid(20)">+$20M</button>
+        <button class="btn-pass" onclick="passTurn()">❌ No pujo más (Cerrar puja)</button>
       </div>
     </div>
 
     <!-- Pantalla de Resultados -->
     <div class="auction-card hidden" id="end-screen">
-      <div class="silhouette">🏅</div>
-      <h2 id="winner-title">¡Fin de la Subasta!</h2>
+      <h2 id="winner-title" style="color: var(--gold); margin-bottom: 10px;">¡Fin de la Subasta!</h2>
       <div class="results-list" id="results-list"></div>
-      <button class="btn-start" style="margin-top: 16px;" onclick="startGame()">🔄 Jugar Otra Vez</button>
+      <button class="btn-start" style="margin-top: 16px;" onclick="backToMenu()">🔄 Nueva Partida</button>
     </div>
 
-    <div class="log" id="game-log">Presiona "Iniciar Subasta" para comenzar.</div>
+    <div class="log" id="game-log">Elige un modo para empezar la subasta.</div>
 
-    <!-- Espacio listo para Monetag / Adsterra y Donación -->
     <div class="monetization-bar">
       <div>💡 <em>Espacio reservado para tu banner de Monetag / Adsterra</em></div>
       <a class="donate-btn" href="https://ko-fi.com" target="_blank" rel="noopener">
-        ☕ Apoyar el juego (Cambia este link por tu Ko-fi / PayPal)
+        ☕ Apoyar el juego
       </a>
     </div>
   </div>
 
   <script>
+    // Puedes reemplazar los emojis en 'img' por enlaces reales de fotos (.jpg / .png) cuando quieras
     const PLAYERS_POOL = [
-      { name: "Kylian Mbappé", ovr: 91, pos: "DEL", icon: "🐢", clue: "Velocidad pura, campeón del mundo en 2018", tags: ["Francia", "LaLiga"] },
-      { name: "Vinícius Jr", ovr: 90, pos: "EXT", icon: "⚡", clue: "Regate eléctrico y decisivo en finales de Champions", tags: ["Brasil", "Extremo"] },
-      { name: "Erling Haaland", ovr: 91, pos: "DEL", icon: "🤖", clue: "Máquina de goles nórdica en la Premier League", tags: ["Noruega", "9 Puro"] },
-      { name: "Jude Bellingham", ovr: 90, pos: "MED", icon: "🎩", clue: "Llegada al área y liderazgo pese a su corta edad", tags: ["Inglaterra", "Mediocampista"] },
-      { name: "Lamine Yamal", ovr: 86, pos: "EXT", icon: "🌟", clue: "Joya zurda campeona de la Eurocopa siendo adolescente", tags: ["España", "Promesa"] },
-      { name: "Federico Valverde", ovr: 88, pos: "MED", icon: "🦅", clue: "Pulmón incansable con un disparo lejano brutal", tags: ["Uruguay", "Todoterreno"] },
-      { name: "Lionel Messi", ovr: 89, pos: "DEL", icon: "🐐", clue: "Zurda mágica, campeón del mundo y 8 Balones de Oro", tags: ["Argentina", "Leyenda"] },
-      { name: "Cristiano Ronaldo", ovr: 86, pos: "DEL", icon: "🔥", clue: "Máximo goleador histórico, especialista en el aire", tags: ["Portugal", "Leyenda"] }
+      {
+        name: "Kylian Mbappé", ovr: 91, pos: "DEL", icon: "🐢", isTroll: false,
+        clue: "Velocidad brutal y campeón del mundo en 2018",
+        tags: ["Crack", "Francia"]
+      },
+      {
+        name: "Mariano Díaz", ovr: 68, pos: "DEL", icon: "🤡", isTroll: true,
+        clue: "Llevó la histórica dorsal #7 del Real Madrid...",
+        tags: ["¿Leyenda?", "Real Madrid"]
+      },
+      {
+        name: "Diego Maradona", ovr: 97, pos: "MCO", icon: "👑", isTroll: false,
+        clue: "El 10 eterno de Argentina, magia pura con la zurda",
+        tags: ["Leyenda", "Argentina"]
+      },
+      {
+        name: "Eden Hazard (2022)", ovr: 69, pos: "EXT", icon: "🍔", isTroll: true,
+        clue: "Fichaje galáctico de más de 100 millones en España...",
+        tags: ["¿Estrella?", "LaLiga"]
+      },
+      {
+        name: "Lionel Messi", ovr: 93, pos: "DEL", icon: "🐐", isTroll: false,
+        clue: "Zurda mágica, campeón del mundo y 8 Balones de Oro",
+        tags: ["Leyenda", "Argentina"]
+      },
+      {
+        name: "Loris Karius (Final)", ovr: 64, pos: "POR", icon: "🧤", isTroll: true,
+        clue: "Fue titular en una final de UEFA Champions League...",
+        tags: ["Champions", "Portero"]
+      },
+      {
+        name: "Erling Haaland", ovr: 91, pos: "DEL", icon: "🤖", isTroll: false,
+        clue: "Máquina de goles nórdica que rompe récords en Premier",
+        tags: ["Goleador", "Noruega"]
+      },
+      {
+        name: "Mario Balotelli", ovr: 72, pos: "DEL", icon: "🎆", isTroll: true,
+        clue: "Delantero italiano que brilló en una Eurocopa inolvidable",
+        tags: ["Polémico", "Italia"]
+      }
     ];
 
     let state = {};
-    let timerInterval = null;
-    let botTimeout = null;
+    let revealing = false;
 
     function shuffle(arr) {
       return [...arr].sort(() => Math.random() - 0.5);
     }
 
-    function startGame() {
-      clearInterval(timerInterval);
-      clearTimeout(botTimeout);
+    function backToMenu() {
+      document.getElementById("end-screen").classList.add("hidden");
+      document.getElementById("game-screen").classList.add("hidden");
+      document.getElementById("start-screen").classList.remove("hidden");
+      setLog("Elige un modo para empezar la subasta.");
+    }
 
+    function startGame(mode) {
       state = {
+        mode,
         round: 0,
-        maxRounds: 5,
-        deck: shuffle(PLAYERS_POOL).slice(0, 5),
+        maxRounds: 6,
+        deck: shuffle(PLAYERS_POOL).slice(0, 6),
         bid: 10,
         leader: null,
-        timeLeft: 10,
-        budgets: { you: 100, bot1: 100, bot2: 100 },
-        squads: { you: [], bot1: [], bot2: [] },
-        passed: false
+        turn: "p1",
+        budgets: { p1: 100, p2: 100 },
+        squads: { p1: [], p2: [] }
       };
+
+      document.getElementById("name-p1").textContent = "JUGADOR 1";
+      document.getElementById("name-p2").textContent = mode === "2p" ? "JUGADOR 2" : "BOT RIVAL";
 
       document.getElementById("start-screen").classList.add("hidden");
       document.getElementById("end-screen").classList.add("hidden");
       document.getElementById("game-screen").classList.remove("hidden");
 
-      updateScoreboard();
       nextRound();
     }
 
-    function updateScoreboard() {
-      ["you", "bot1", "bot2"].forEach(id => {
+    function updateUI() {
+      ["p1", "p2"].forEach(id => {
         document.getElementById(`money-${id}`).textContent = `$${state.budgets[id]}M`;
         document.getElementById(`count-${id}`).textContent = `${state.squads[id].length} jugadores`;
-        document.getElementById(`box-${id}`).classList.toggle("active-leader", state.leader === id);
+        const box = document.getElementById(`box-${id}`);
+        box.classList.toggle("active-leader", state.leader === id);
+        box.classList.toggle("active-turn", state.turn === id && !revealing);
       });
 
-      document.getElementById("bid-5").disabled = state.passed || state.budgets.you < state.bid + 5;
-      document.getElementById("bid-10").disabled = state.passed || state.budgets.you < state.bid + 10;
-      document.getElementById("bid-20").disabled = state.passed || state.budgets.you < state.bid + 20;
+      const activeBudget = state.budgets[state.turn];
+      const nameP = state.turn === "p1" ? "JUGADOR 1" : (state.mode === "2p" ? "JUGADOR 2" : "BOT");
+
+      document.getElementById("turn-text").textContent = `Turno: ${nameP}`;
+      document.getElementById("current-bid").textContent = `$${state.bid}M`;
+      document.getElementById("current-leader").textContent = state.leader
+        ? `Lidera: ${state.leader === "p1" ? "JUGADOR 1" : (state.mode === "2p" ? "JUGADOR 2" : "BOT")}`
+        : "Sin ofertas todavía";
+
+      const isBotTurn = state.mode === "bot" && state.turn === "p2";
+      document.getElementById("bid-5").disabled = revealing || isBotTurn || activeBudget < state.bid + 5;
+      document.getElementById("bid-10").disabled = revealing || isBotTurn || activeBudget < state.bid + 10;
+      document.getElementById("bid-20").disabled = revealing || isBotTurn || activeBudget < state.bid + 20;
     }
 
     function nextRound() {
-      if (state.round >= state.maxRounds) {
-        return endGame();
-      }
+      if (state.round >= state.maxRounds) return endGame();
 
+      revealing = false;
       const p = state.deck[state.round];
       state.bid = 10;
       state.leader = null;
-      state.timeLeft = 10;
-      state.passed = false;
+      state.turn = state.round % 2 === 0 ? "p1" : "p2";
 
+      const card = document.getElementById("mystery-card");
+      card.classList.remove("troll-reveal", "crack-reveal");
+
+      const visual = document.getElementById("player-visual");
+      visual.textContent = p.icon;
+      visual.classList.add("hidden-silhouette");
+
+      document.getElementById("player-name").textContent = "???";
+      document.getElementById("player-ovr").textContent = "OVR ??";
       document.getElementById("round-text").textContent = `Ronda ${state.round + 1} / ${state.maxRounds}`;
-      document.getElementById("player-icon").textContent = p.icon;
       document.getElementById("player-clue").textContent = `"${p.clue}"`;
       document.getElementById("player-tags").innerHTML =
         `<span class="tag">${p.pos}</span>` + p.tags.map(t => `<span class="tag">${t}</span>`).join("");
 
-      updateBidUI();
-      setLog("¡Nueva subasta! ¿Quién abre con una oferta?");
-      updateScoreboard();
+      updateUI();
+      setLog(`¡Nueva carta misteriosa! Abre la puja ${state.turn === "p1" ? "Jugador 1" : (state.mode === "2p" ? "Jugador 2" : "Bot")}.`);
 
-      clearInterval(timerInterval);
-      timerInterval = setInterval(() => {
-        state.timeLeft--;
-        document.getElementById("timer-text").textContent = `⏱ ${state.timeLeft}s`;
-        if (state.timeLeft <= 0) finishRound();
-      }, 1000);
-
-      scheduleBotBid();
+      if (state.mode === "bot" && state.turn === "p2") {
+        setTimeout(botDecision, 1000);
+      }
     }
 
-    function updateBidUI() {
-      const names = { you: "TÚ", bot1: "BOT MADRID", bot2: "BOT BARÇA" };
-      document.getElementById("current-bid").textContent = `$${state.bid}M`;
-      document.getElementById("current-leader").textContent = state.leader
-        ? `Lidera: ${names[state.leader]}`
-        : "Sin ofertas todavía";
-      document.getElementById("timer-text").textContent = `⏱ ${state.timeLeft}s`;
-    }
-
-    function userBid(inc) {
-      if (state.passed) return;
+    function makeBid(inc) {
+      if (revealing) return;
       const newBid = state.bid + inc;
-      if (newBid > state.budgets.you) return;
+      if (newBid > state.budgets[state.turn]) return;
 
       state.bid = newBid;
-      state.leader = "you";
-      state.timeLeft = 7;
-      setLog(`¡Pujaste $${newBid}M!`);
-      updateBidUI();
-      updateScoreboard();
-      scheduleBotBid();
+      state.leader = state.turn;
+      const actor = state.turn === "p1" ? "Jugador 1" : (state.mode === "2p" ? "Jugador 2" : "Bot");
+      state.turn = state.turn === "p1" ? "p2" : "p1";
+
+      setLog(`${actor} subió la puja a $${newBid}M 🔥`);
+      updateUI();
+
+      if (state.mode === "bot" && state.turn === "p2") {
+        setTimeout(botDecision, 1100);
+      }
     }
 
-    function passRound() {
-      state.passed = true;
-      setLog("Pasaste en esta ronda. Esperando el cierre...");
-      updateScoreboard();
-      state.timeLeft = Math.min(state.timeLeft, 3);
+    function passTurn() {
+      if (revealing) return;
+      if (!state.leader) {
+        // Si nadie pujó aún, pasa el turno al otro
+        state.turn = state.turn === "p1" ? "p2" : "p1";
+        setLog("Pasó el turno. ¿Alguien abre la puja?");
+        updateUI();
+        if (state.mode === "bot" && state.turn === "p2") setTimeout(botDecision, 1000);
+        return;
+      }
+      revealCard();
     }
 
-    function scheduleBotBid() {
-      clearTimeout(botTimeout);
-      botTimeout = setTimeout(() => {
-        if (state.timeLeft <= 0) return;
+    function botDecision() {
+      if (revealing || state.turn !== "p2" || state.mode !== "bot") return;
+      const budget = state.budgets.p2;
+      const canBid = budget >= state.bid + 5;
 
-        const p = state.deck[state.round];
-        const maxWilling = p.ovr - 52; // Valor estimado por los bots
-        const bots = ["bot1", "bot2"].filter(b => b !== state.leader);
-        const bot = bots[Math.floor(Math.random() * bots.length)];
-        const inc = Math.random() > 0.6 ? 10 : 5;
-        const newBid = state.bid + inc;
-
-        if (state.budgets[bot] >= newBid && newBid <= maxWilling && Math.random() > 0.25) {
-          state.bid = newBid;
-          state.leader = bot;
-          state.timeLeft = 7;
-          setLog(`${bot === "bot1" ? "BOT MADRID" : "BOT BARÇA"} subió a $${newBid}M`);
-          updateBidUI();
-          updateScoreboard();
-          scheduleBotBid();
-        }
-      }, 1800 + Math.random() * 1400);
-    }
-
-    function finishRound() {
-      clearInterval(timerInterval);
-      clearTimeout(botTimeout);
-
-      const p = state.deck[state.round];
-      if (state.leader) {
-        state.budgets[state.leader] -= state.bid;
-        state.squads[state.leader].push(p);
-        const label = state.leader === "you" ? "¡GANASTE A" : `SE LO LLEVÓ ${state.leader.toUpperCase()}:`;
-        setLog(`${label} ${p.name} (OVR ${p.ovr}) por $${state.bid}M!`);
+      // El bot también cae en el engaño de las pistas a veces
+      const maxBotBid = 25 + Math.floor(Math.random() * 20);
+      if (canBid && state.bid < maxBotBid && Math.random() > 0.3) {
+        const inc = (budget >= state.bid + 10 && Math.random() > 0.5) ? 10 : 5;
+        makeBid(inc);
       } else {
-        setLog(`Nadie pujó por ${p.name} (OVR ${p.ovr}).`);
+        passTurn();
+      }
+    }
+
+    function revealCard() {
+      revealing = true;
+      const p = state.deck[state.round];
+      const winner = state.leader;
+
+      if (winner) {
+        state.budgets[winner] -= state.bid;
+        state.squads[winner].push(p);
       }
 
+      const card = document.getElementById("mystery-card");
+      const visual = document.getElementById("player-visual");
+      visual.classList.remove("hidden-silhouette");
+      document.getElementById("player-name").textContent = p.name;
+      document.getElementById("player-ovr").textContent = `OVR ${p.ovr}`;
+
+      if (p.isTroll) {
+        card.classList.add("troll-reveal");
+        setLog(`😂 ¡TROLEO! Era ${p.name} (OVR ${p.ovr}). Se lo llevó ${winner === "p1" ? "JUGADOR 1" : (state.mode === "2p" ? "JUGADOR 2" : "BOT")} por $${state.bid}M.`);
+      } else {
+        card.classList.add("crack-reveal");
+        setLog(`🔥 ¡CRACK! Era ${p.name} (OVR ${p.ovr}). ¡Buen fichaje por $${state.bid}M!`);
+      }
+
+      updateUI();
       state.round++;
-      updateScoreboard();
-      setTimeout(nextRound, 2200);
+      setTimeout(nextRound, 3200);
     }
 
     function endGame() {
@@ -465,25 +563,26 @@
       document.getElementById("end-screen").classList.remove("hidden");
 
       const scoreOf = id => state.squads[id].reduce((sum, p) => sum + p.ovr, 0);
-      const scores = [
-        { id: "you", name: "TÚ", score: scoreOf("you"), squad: state.squads.you },
-        { id: "bot1", name: "BOT MADRID", score: scoreOf("bot1"), squad: state.squads.bot1 },
-        { id: "bot2", name: "BOT BARÇA", score: scoreOf("bot2"), squad: state.squads.bot2 }
-      ].sort((a, b) => b.score - a.score);
+      const p2Name = state.mode === "2p" ? "JUGADOR 2" : "BOT RIVAL";
+      const s1 = scoreOf("p1");
+      const s2 = scoreOf("p2");
 
       document.getElementById("winner-title").textContent =
-        scores[0].id === "you" ? "🏆 ¡CAMPEÓN DE LA SUBASTA!" : `Ganó ${scores[0].name}`;
+        s1 > s2 ? "🏆 ¡GANÓ JUGADOR 1!" : (s2 > s1 ? `🏆 ¡GANÓ ${p2Name}!` : "🤝 ¡EMPATE ÉPICO!");
 
-      document.getElementById("results-list").innerHTML = scores.map((s, i) => `
+      document.getElementById("results-list").innerHTML = [
+        { name: "JUGADOR 1", score: s1, squad: state.squads.p1 },
+        { name: p2Name, score: s2, squad: state.squads.p2 }
+      ].map(r => `
         <div>
-          <strong>#${i + 1} ${s.name}</strong> — ${s.score} pts OVR<br/>
+          <strong>${r.name}</strong> — ${r.score} pts OVR<br/>
           <small style="color: var(--muted);">
-            ${s.squad.length ? s.squad.map(p => `${p.name} (${p.ovr})`).join(", ") : "Sin fichajes"}
+            ${r.squad.length ? r.squad.map(p => `${p.name} (${p.ovr})`).join(", ") : "Sin fichajes"}
           </small>
         </div>
       `).join("");
 
-      setLog("¡Partida terminada! Graba tu pantalla si tuviste una buena subasta.");
+      setLog("¡Partida terminada! Graba las mejores reacciones para TikTok/Reels.");
     }
 
     function setLog(msg) {
