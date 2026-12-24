@@ -146,8 +146,9 @@
       transition: filter 0.6s ease;
     }
 
+    /* Efecto misterioso antes de revelar */
     .mystery-img.hidden-silhouette {
-      filter: brightness(0) contrast(200%) drop-shadow(0 0 6px var(--gold));
+      filter: blur(8px) grayscale(100%) brightness(0.45);
     }
 
     .card-name {
@@ -237,6 +238,111 @@
       align-items: center;
       justify-content: center;
       text-align: center;
+    }
+
+    /* Sección Canchita 4-3-3 Editable */
+    .lineups-section {
+      background: var(--card);
+      border: 2px solid #224f37;
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .lineups-header {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .lineups-header h3 {
+      color: var(--gold);
+      font-size: 1.05rem;
+    }
+
+    .lineups-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tab-btn {
+      background: #142c1e;
+      color: var(--muted);
+      border: 1px solid #27563c;
+      padding: 8px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #041d0f;
+      border-color: var(--accent);
+    }
+
+    .pitch {
+      background: linear-gradient(180deg, #0d3b21 0%, #0f4a29 50%, #0d3b21 100%);
+      border: 2px solid rgba(255,255,255,0.28);
+      border-radius: 12px;
+      padding: 14px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .pitch-row {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 30%;
+      max-width: 110px;
+    }
+
+    .slot label {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--gold);
+      background: rgba(0,0,0,0.55);
+      padding: 2px 6px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+    }
+
+    .slot input {
+      width: 100%;
+      background: rgba(7, 19, 13, 0.85);
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      color: var(--text);
+      font-size: 0.72rem;
+      text-align: center;
+      padding: 5px 3px;
+      outline: none;
+    }
+
+    .slot input:focus {
+      border-color: var(--gold);
+      background: #04120a;
+    }
+
+    .btn-clear-lineup {
+      margin-top: 10px;
+      width: 100%;
+      background: #2b1d1d;
+      color: #ff8a80;
+      border: 1px solid #5c2a2a;
+      font-size: 0.82rem;
+      padding: 8px;
+      border-radius: 8px;
+      cursor: pointer;
     }
 
     .monetization-bar {
@@ -338,6 +444,67 @@
 
     <div class="log" id="game-log">Elige un modo para empezar la subasta.</div>
 
+    <!-- Sección 11 Editable 4-3-3 -->
+    <div class="lineups-section">
+      <div class="lineups-header">
+        <h3>📋 Mi 11 Titular (4-3-3 Editable)</h3>
+        <p style="font-size: 0.78rem; color: var(--muted);">Toca cualquier cuadro para escribir o editar el jugador</p>
+      </div>
+
+      <div class="lineups-tabs">
+        <button class="tab-btn active" id="tab-j1" onclick="switchLineup('p1')">Equipo Jugador 1</button>
+        <button class="tab-btn" id="tab-j2" onclick="switchLineup('p2')">Equipo Jugador 2</button>
+      </div>
+
+      <!-- Cancha Jugador 1 -->
+      <div class="pitch" id="pitch-p1">
+        <div class="pitch-row">
+          <div class="slot"><label>EI</label><input type="text" placeholder="Nombre..." data-team="p1" data-pos="EI" /></div>
+          <div class="slot"><label>DC</label><input type="text" placeholder="Nombre..." data-team="p1" data-pos="DC" /></div>
+          <div class="slot"><label>ED</label><input type="text" placeholder="Nombre..." data-team="p1" data-pos="ED" /></div>
+        </div>
+        <div class="pitch-row">
+          <div class="slot"><label>MCI</label><input type="text" placeholder="Nombre..." data-team="p1" data-pos="MCI" /></div>
+          <div class="slot"><label>MCD</label><input type="text" placeholder="Nombre..." data-team="p1" data-pos="MCD" /></div>
+          <div class="slot"><label>MCE</label><input type="text" placeholder="Nombre..." data-team="p1" data-pos="MCE" /></div>
+        </div>
+        <div class="pitch-row">
+          <div class="slot"><label>LI</label><input type="text" placeholder="Nombre..." data-team="p1" data-pos="LI" /></div>
+          <div class="slot"><label>DFCI</label><input type="text" placeholder="Nombre..." data-team="p1" data-pos="DFCI" /></div>
+          <div class="slot"><label>DFCD</label><input type="text" placeholder="Nombre..." data-team="p1" data-pos="DFCD" /></div>
+          <div class="slot"><label>LD</label><input type="text" placeholder="Nombre..." data-team="p1" data-pos="LD" /></div>
+        </div>
+        <div class="pitch-row">
+          <div class="slot"><label>POR</label><input type="text" placeholder="Nombre..." data-team="p1" data-pos="POR" /></div>
+        </div>
+      </div>
+
+      <!-- Cancha Jugador 2 -->
+      <div class="pitch hidden" id="pitch-p2">
+        <div class="pitch-row">
+          <div class="slot"><label>EI</label><input type="text" placeholder="Nombre..." data-team="p2" data-pos="EI" /></div>
+          <div class="slot"><label>DC</label><input type="text" placeholder="Nombre..." data-team="p2" data-pos="DC" /></div>
+          <div class="slot"><label>ED</label><input type="text" placeholder="Nombre..." data-team="p2" data-pos="ED" /></div>
+        </div>
+        <div class="pitch-row">
+          <div class="slot"><label>MCI</label><input type="text" placeholder="Nombre..." data-team="p2" data-pos="MCI" /></div>
+          <div class="slot"><label>MCD</label><input type="text" placeholder="Nombre..." data-team="p2" data-pos="MCD" /></div>
+          <div class="slot"><label>MCE</label><input type="text" placeholder="Nombre..." data-team="p2" data-pos="MCE" /></div>
+        </div>
+        <div class="pitch-row">
+          <div class="slot"><label>LI</label><input type="text" placeholder="Nombre..." data-team="p2" data-pos="LI" /></div>
+          <div class="slot"><label>DFCI</label><input type="text" placeholder="Nombre..." data-team="p2" data-pos="DFCI" /></div>
+          <div class="slot"><label>DFCD</label><input type="text" placeholder="Nombre..." data-team="p2" data-pos="DFCD" /></div>
+          <div class="slot"><label>LD</label><input type="text" placeholder="Nombre..." data-team="p2" data-pos="LD" /></div>
+        </div>
+        <div class="pitch-row">
+          <div class="slot"><label>POR</label><input type="text" placeholder="Nombre..." data-team="p2" data-pos="POR" /></div>
+        </div>
+      </div>
+
+      <button class="btn-clear-lineup" onclick="clearCurrentLineup()">🗑️ Limpiar este 11</button>
+    </div>
+
     <div class="monetization-bar">
       <div>💡 <em>Espacio reservado para tu banner de Monetag / Adsterra</em></div>
       <a class="donate-btn" href="https://ko-fi.com" target="_blank" rel="noopener">
@@ -347,7 +514,6 @@
   </div>
 
   <script>
-    // Puedes reemplazar los emojis en 'img' por enlaces reales de fotos (.jpg / .png) cuando quieras
     const PLAYERS_POOL = [
       {
         name: "Kylian Mbappé", ovr: 91, pos: "DEL", icon: "🐢", isTroll: false,
@@ -504,7 +670,6 @@
     function passTurn() {
       if (revealing) return;
       if (!state.leader) {
-        // Si nadie pujó aún, pasa el turno al otro
         state.turn = state.turn === "p1" ? "p2" : "p1";
         setLog("Pasó el turno. ¿Alguien abre la puja?");
         updateUI();
@@ -519,7 +684,6 @@
       const budget = state.budgets.p2;
       const canBid = budget >= state.bid + 5;
 
-      // El bot también cae en el engaño de las pistas a veces
       const maxBotBid = 25 + Math.floor(Math.random() * 20);
       if (canBid && state.bid < maxBotBid && Math.random() > 0.3) {
         const inc = (budget >= state.bid + 10 && Math.random() > 0.5) ? 10 : 5;
@@ -588,6 +752,42 @@
     function setLog(msg) {
       document.getElementById("game-log").textContent = msg;
     }
+
+    // ---- Lógica de la canchita 4-3-3 editable ----
+    let activeLineupTeam = "p1";
+
+    function switchLineup(team) {
+      activeLineupTeam = team;
+      document.getElementById("pitch-p1").classList.toggle("hidden", team !== "p1");
+      document.getElementById("pitch-p2").classList.toggle("hidden", team !== "p2");
+      document.getElementById("tab-j1").classList.toggle("active", team === "p1");
+      document.getElementById("tab-j2").classList.toggle("active", team === "p2");
+    }
+
+    function initLineups() {
+      const saved = JSON.parse(localStorage.getItem("subasta_lineups") || "{}");
+      document.querySelectorAll(".pitch input").forEach(input => {
+        const key = `${input.dataset.team}_${input.dataset.pos}`;
+        if (saved[key]) input.value = saved[key];
+
+        input.addEventListener("input", () => {
+          const current = JSON.parse(localStorage.getItem("subasta_lineups") || "{}");
+          current[key] = input.value;
+          localStorage.setItem("subasta_lineups", JSON.stringify(current));
+        });
+      });
+    }
+
+    function clearCurrentLineup() {
+      const saved = JSON.parse(localStorage.getItem("subasta_lineups") || "{}");
+      document.querySelectorAll(`#pitch-${activeLineupTeam} input`).forEach(input => {
+        input.value = "";
+        delete saved[`${activeLineupTeam}_${input.dataset.pos}`];
+      });
+      localStorage.setItem("subasta_lineups", JSON.stringify(saved));
+    }
+
+    initLineups();
   </script>
 </body>
 </html>
