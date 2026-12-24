@@ -30,7 +30,7 @@
 
     .container {
       width: 100%;
-      max-width: 540px;
+      max-width: 560px;
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -102,11 +102,10 @@
       font-weight: bold;
     }
 
-    /* Carta misteriosa / Silueta */
     .mystery-card {
-      width: 150px;
-      height: 195px;
-      margin: 26px auto 12px;
+      width: 174px;
+      height: 224px;
+      margin: 28px auto 12px;
       background: linear-gradient(145deg, #1b3a28, #0c1f14);
       border: 3px solid var(--gold);
       border-radius: 14px;
@@ -117,7 +116,7 @@
       padding: 10px;
       position: relative;
       overflow: hidden;
-      transition: transform 0.5s ease, border-color 0.3s;
+      transition: transform 0.45s ease, border-color 0.3s;
     }
 
     .mystery-card.troll-reveal {
@@ -133,22 +132,17 @@
     }
 
     .mystery-img {
-      width: 96px;
-      height: 96px;
-      border-radius: 50%;
+      width: 122px;
+      height: 122px;
+      border-radius: 12px;
       object-fit: cover;
-      border: 2px solid rgba(255,255,255,0.2);
+      border: 2px solid rgba(255,255,255,0.22);
       background: #08120c;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 3rem;
-      transition: filter 0.6s ease;
+      transition: filter 0.55s ease, transform 0.35s ease;
     }
 
-    /* Efecto misterioso antes de revelar */
     .mystery-img.hidden-silhouette {
-      filter: blur(8px) grayscale(100%) brightness(0.45);
+      filter: brightness(0) contrast(1.45);
     }
 
     .card-name {
@@ -189,6 +183,12 @@
       font-size: 0.78rem;
       padding: 4px 10px;
       border-radius: 6px;
+    }
+
+    .tag.pos-highlight {
+      background: #254d36;
+      color: var(--gold);
+      font-weight: 700;
     }
 
     .current-bid-box {
@@ -240,7 +240,6 @@
       text-align: center;
     }
 
-    /* Sección Canchita 4-3-3 Editable */
     .lineups-section {
       background: var(--card);
       border: 2px solid #224f37;
@@ -248,14 +247,17 @@
       padding: 16px;
     }
 
-    .lineups-header {
-      text-align: center;
-      margin-bottom: 12px;
-    }
+    .lineups-header { text-align: center; margin-bottom: 10px; }
+    .lineups-header h3 { color: var(--gold); font-size: 1.05rem; }
 
-    .lineups-header h3 {
-      color: var(--gold);
-      font-size: 1.05rem;
+    .auto-assign-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 10px;
     }
 
     .lineups-tabs {
@@ -285,7 +287,7 @@
       background: linear-gradient(180deg, #0d3b21 0%, #0f4a29 50%, #0d3b21 100%);
       border: 2px solid rgba(255,255,255,0.28);
       border-radius: 12px;
-      padding: 14px 8px;
+      padding: 14px 6px;
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -295,34 +297,35 @@
       display: flex;
       justify-content: space-around;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
 
     .slot {
       display: flex;
       flex-direction: column;
       align-items: center;
-      width: 30%;
-      max-width: 110px;
+      flex: 1;
+      max-width: 132px;
     }
 
     .slot label {
-      font-size: 0.68rem;
+      font-size: 0.65rem;
       font-weight: 800;
       color: var(--gold);
-      background: rgba(0,0,0,0.55);
-      padding: 2px 6px;
+      background: rgba(0,0,0,0.6);
+      padding: 2px 5px;
       border-radius: 6px;
       margin-bottom: 4px;
+      white-space: nowrap;
     }
 
     .slot input {
       width: 100%;
-      background: rgba(7, 19, 13, 0.85);
+      background: rgba(7, 19, 13, 0.88);
       border: 1px solid var(--accent);
       border-radius: 6px;
       color: var(--text);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       text-align: center;
       padding: 5px 3px;
       outline: none;
@@ -376,18 +379,18 @@
   <div class="container">
     <header>
       <h1>⚽ Subasta Futbolera</h1>
-      <p>¿Será un crack mundial... o un troleo épico? 😱</p>
+      <p>$1.000M por equipo • Siluetas oscuras + giro troll 😱</p>
     </header>
 
     <div class="scoreboard">
       <div class="player-box" id="box-p1">
         <div class="name" id="name-p1">JUGADOR 1</div>
-        <div class="money" id="money-p1">$100M</div>
+        <div class="money" id="money-p1">$1.000M</div>
         <div class="squad-count" id="count-p1">0 jugadores</div>
       </div>
       <div class="player-box" id="box-p2">
         <div class="name" id="name-p2">JUGADOR 2</div>
-        <div class="money" id="money-p2">$100M</div>
+        <div class="money" id="money-p2">$1.000M</div>
         <div class="squad-count" id="count-p2">0 jugadores</div>
       </div>
     </div>
@@ -395,13 +398,13 @@
     <!-- Pantalla de Inicio -->
     <div class="auction-card" id="start-screen">
       <div class="mystery-card">
-        <div class="mystery-img">🕵️</div>
+        <img class="mystery-img hidden-silhouette" id="start-img" alt="Silueta" />
         <div class="card-name">???</div>
         <div class="card-ovr">OVR ??</div>
       </div>
       <h2 style="margin-bottom: 8px;">Elige el modo de juego</h2>
       <p style="color: var(--muted); font-size: 0.88rem; margin-bottom: 14px;">
-        Salen <strong>6 cartas misteriosas</strong>. Algunas pistas engañan: ¡puedes ganar a una leyenda o llevarte un paquete!
+        Salen <strong>6 cartas misteriosas</strong> con <strong>$1.000M</strong> cada uno. ¡Adivina la silueta y cuidado con el troll!
       </p>
       <button class="btn-start" onclick="startGame('2p')">👥 2 Jugadores (Mismo celular/PC)</button>
       <button class="btn-secondary" onclick="startGame('bot')">🤖 Jugar solo contra Bot</button>
@@ -413,7 +416,7 @@
       <div class="turn-badge" id="turn-text">Turno: J1</div>
 
       <div class="mystery-card" id="mystery-card">
-        <div class="mystery-img hidden-silhouette" id="player-visual">❓</div>
+        <img class="mystery-img hidden-silhouette" id="player-visual" alt="Jugador misterioso" />
         <div class="card-name" id="player-name">???</div>
         <div class="card-ovr" id="player-ovr">OVR ??</div>
       </div>
@@ -423,14 +426,14 @@
 
       <div class="current-bid-box">
         <div class="label">Puja actual</div>
-        <div class="amount" id="current-bid">$10M</div>
+        <div class="amount" id="current-bid">$50M</div>
         <div class="leader" id="current-leader">Sin ofertas todavía</div>
       </div>
 
       <div class="controls" id="controls-area">
-        <button class="btn-bid" id="bid-5" onclick="makeBid(5)">+$5M</button>
-        <button class="btn-bid" id="bid-10" onclick="makeBid(10)">+$10M</button>
-        <button class="btn-bid" id="bid-20" onclick="makeBid(20)">+$20M</button>
+        <button class="btn-bid" id="bid-25" onclick="makeBid(25)">+$25M</button>
+        <button class="btn-bid" id="bid-50" onclick="makeBid(50)">+$50M</button>
+        <button class="btn-bid" id="bid-100" onclick="makeBid(100)">+$100M</button>
         <button class="btn-pass" onclick="passTurn()">❌ No pujo más (Cerrar puja)</button>
       </div>
     </div>
@@ -451,54 +454,57 @@
         <p style="font-size: 0.78rem; color: var(--muted);">Toca cualquier cuadro para escribir o editar el jugador</p>
       </div>
 
+      <label class="auto-assign-row">
+        <input type="checkbox" id="auto-assign-toggle" checked />
+        Asignar automáticamente al ganar una puja
+      </label>
+
       <div class="lineups-tabs">
         <button class="tab-btn active" id="tab-j1" onclick="switchLineup('p1')">Equipo Jugador 1</button>
         <button class="tab-btn" id="tab-j2" onclick="switchLineup('p2')">Equipo Jugador 2</button>
       </div>
 
-      <!-- Cancha Jugador 1 -->
       <div class="pitch" id="pitch-p1">
         <div class="pitch-row">
-          <div class="slot"><label>EI</label><input type="text" placeholder="Nombre..." data-team="p1" data-pos="EI" /></div>
-          <div class="slot"><label>DC</label><input type="text" placeholder="Nombre..." data-team="p1" data-pos="DC" /></div>
-          <div class="slot"><label>ED</label><input type="text" placeholder="Nombre..." data-team="p1" data-pos="ED" /></div>
+          <div class="slot"><label title="EI">Extremo izq.</label><input type="text" placeholder="Nombre..." data-team="p1" data-pos="EI" /></div>
+          <div class="slot"><label title="DC">Delantero 9</label><input type="text" placeholder="Nombre..." data-team="p1" data-pos="DC" /></div>
+          <div class="slot"><label title="ED">Extremo der.</label><input type="text" placeholder="Nombre..." data-team="p1" data-pos="ED" /></div>
         </div>
         <div class="pitch-row">
-          <div class="slot"><label>MCI</label><input type="text" placeholder="Nombre..." data-team="p1" data-pos="MCI" /></div>
-          <div class="slot"><label>MCD</label><input type="text" placeholder="Nombre..." data-team="p1" data-pos="MCD" /></div>
-          <div class="slot"><label>MCE</label><input type="text" placeholder="Nombre..." data-team="p1" data-pos="MCE" /></div>
+          <div class="slot"><label title="MCI">Medio interno</label><input type="text" placeholder="Nombre..." data-team="p1" data-pos="MCI" /></div>
+          <div class="slot"><label title="MCD">Contención</label><input type="text" placeholder="Nombre..." data-team="p1" data-pos="MCD" /></div>
+          <div class="slot"><label title="MCE">Medio externo</label><input type="text" placeholder="Nombre..." data-team="p1" data-pos="MCE" /></div>
         </div>
         <div class="pitch-row">
-          <div class="slot"><label>LI</label><input type="text" placeholder="Nombre..." data-team="p1" data-pos="LI" /></div>
-          <div class="slot"><label>DFCI</label><input type="text" placeholder="Nombre..." data-team="p1" data-pos="DFCI" /></div>
-          <div class="slot"><label>DFCD</label><input type="text" placeholder="Nombre..." data-team="p1" data-pos="DFCD" /></div>
-          <div class="slot"><label>LD</label><input type="text" placeholder="Nombre..." data-team="p1" data-pos="LD" /></div>
+          <div class="slot"><label title="LI">Lateral izq.</label><input type="text" placeholder="Nombre..." data-team="p1" data-pos="LI" /></div>
+          <div class="slot"><label title="DFCI">Central izq.</label><input type="text" placeholder="Nombre..." data-team="p1" data-pos="DFCI" /></div>
+          <div class="slot"><label title="DFCD">Central der.</label><input type="text" placeholder="Nombre..." data-team="p1" data-pos="DFCD" /></div>
+          <div class="slot"><label title="LD">Lateral der.</label><input type="text" placeholder="Nombre..." data-team="p1" data-pos="LD" /></div>
         </div>
         <div class="pitch-row">
-          <div class="slot"><label>POR</label><input type="text" placeholder="Nombre..." data-team="p1" data-pos="POR" /></div>
+          <div class="slot"><label title="POR">Arquero</label><input type="text" placeholder="Nombre..." data-team="p1" data-pos="POR" /></div>
         </div>
       </div>
 
-      <!-- Cancha Jugador 2 -->
       <div class="pitch hidden" id="pitch-p2">
         <div class="pitch-row">
-          <div class="slot"><label>EI</label><input type="text" placeholder="Nombre..." data-team="p2" data-pos="EI" /></div>
-          <div class="slot"><label>DC</label><input type="text" placeholder="Nombre..." data-team="p2" data-pos="DC" /></div>
-          <div class="slot"><label>ED</label><input type="text" placeholder="Nombre..." data-team="p2" data-pos="ED" /></div>
+          <div class="slot"><label title="EI">Extremo izq.</label><input type="text" placeholder="Nombre..." data-team="p2" data-pos="EI" /></div>
+          <div class="slot"><label title="DC">Delantero 9</label><input type="text" placeholder="Nombre..." data-team="p2" data-pos="DC" /></div>
+          <div class="slot"><label title="ED">Extremo der.</label><input type="text" placeholder="Nombre..." data-team="p2" data-pos="ED" /></div>
         </div>
         <div class="pitch-row">
-          <div class="slot"><label>MCI</label><input type="text" placeholder="Nombre..." data-team="p2" data-pos="MCI" /></div>
-          <div class="slot"><label>MCD</label><input type="text" placeholder="Nombre..." data-team="p2" data-pos="MCD" /></div>
-          <div class="slot"><label>MCE</label><input type="text" placeholder="Nombre..." data-team="p2" data-pos="MCE" /></div>
+          <div class="slot"><label title="MCI">Medio interno</label><input type="text" placeholder="Nombre..." data-team="p2" data-pos="MCI" /></div>
+          <div class="slot"><label title="MCD">Contención</label><input type="text" placeholder="Nombre..." data-team="p2" data-pos="MCD" /></div>
+          <div class="slot"><label title="MCE">Medio externo</label><input type="text" placeholder="Nombre..." data-team="p2" data-pos="MCE" /></div>
         </div>
         <div class="pitch-row">
-          <div class="slot"><label>LI</label><input type="text" placeholder="Nombre..." data-team="p2" data-pos="LI" /></div>
-          <div class="slot"><label>DFCI</label><input type="text" placeholder="Nombre..." data-team="p2" data-pos="DFCI" /></div>
-          <div class="slot"><label>DFCD</label><input type="text" placeholder="Nombre..." data-team="p2" data-pos="DFCD" /></div>
-          <div class="slot"><label>LD</label><input type="text" placeholder="Nombre..." data-team="p2" data-pos="LD" /></div>
+          <div class="slot"><label title="LI">Lateral izq.</label><input type="text" placeholder="Nombre..." data-team="p2" data-pos="LI" /></div>
+          <div class="slot"><label title="DFCI">Central izq.</label><input type="text" placeholder="Nombre..." data-team="p2" data-pos="DFCI" /></div>
+          <div class="slot"><label title="DFCD">Central der.</label><input type="text" placeholder="Nombre..." data-team="p2" data-pos="DFCD" /></div>
+          <div class="slot"><label title="LD">Lateral der.</label><input type="text" placeholder="Nombre..." data-team="p2" data-pos="LD" /></div>
         </div>
         <div class="pitch-row">
-          <div class="slot"><label>POR</label><input type="text" placeholder="Nombre..." data-team="p2" data-pos="POR" /></div>
+          <div class="slot"><label title="POR">Arquero</label><input type="text" placeholder="Nombre..." data-team="p2" data-pos="POR" /></div>
         </div>
       </div>
 
@@ -514,48 +520,89 @@
   </div>
 
   <script>
+    const INITIAL_BUDGET = 1000; // $1.000M por equipo
+    const TROLL_CHANCE = 0.45;   // 45% de probabilidad de giro troll
+
+    const POS_LABELS = {
+      POR: "Arquero",
+      LI: "Lateral izquierdo",
+      DFCI: "Central izquierdo",
+      DFCD: "Central derecho",
+      LD: "Lateral derecho",
+      MCD: "Mediocampista de contención",
+      MCI: "Mediocampista interno",
+      MCE: "Mediocampista externo",
+      EI: "Extremo por izquierda",
+      ED: "Extremo por derecha",
+      DC: "Delantero 9"
+    };
+
+    // Sube estas imágenes a la carpeta img/ en tu repo de GitHub
     const PLAYERS_POOL = [
       {
-        name: "Kylian Mbappé", ovr: 91, pos: "DEL", icon: "🐢", isTroll: false,
-        clue: "Velocidad brutal y campeón del mundo en 2018",
-        tags: ["Crack", "Francia"]
+        pos: "DC",
+        silhouetteImg: "img/maradona.jpg",
+        clue: "Silueta oscura: ¿el 10 eterno o un humo?",
+        tags: ["Silueta", "Subasta"],
+        real: { name: "Diego Maradona", ovr: 97, img: "img/maradona.jpg", isTroll: false },
+        troll: { name: "Mariano Díaz", ovr: 68, img: "img/mariano.jpg", isTroll: true }
       },
       {
-        name: "Mariano Díaz", ovr: 68, pos: "DEL", icon: "🤡", isTroll: true,
-        clue: "Llevó la histórica dorsal #7 del Real Madrid...",
-        tags: ["¿Leyenda?", "Real Madrid"]
+        pos: "EI",
+        silhouetteImg: "img/messi.jpg",
+        clue: "Silueta oscura: zurda mágica... ¿o paquete?",
+        tags: ["Silueta", "Subasta"],
+        real: { name: "Lionel Messi", ovr: 93, img: "img/messi.jpg", isTroll: false },
+        troll: { name: "Eden Hazard (2022)", ovr: 69, img: "img/hazard.jpg", isTroll: true }
       },
       {
-        name: "Diego Maradona", ovr: 97, pos: "MCO", icon: "👑", isTroll: false,
-        clue: "El 10 eterno de Argentina, magia pura con la zurda",
-        tags: ["Leyenda", "Argentina"]
+        pos: "ED",
+        silhouetteImg: "img/mbappe.jpg",
+        clue: "Silueta oscura: velocidad de Champions...",
+        tags: ["Silueta", "Subasta"],
+        real: { name: "Kylian Mbappé", ovr: 91, img: "img/mbappe.jpg", isTroll: false },
+        troll: { name: "Mario Balotelli", ovr: 72, img: "img/balotelli.jpg", isTroll: true }
       },
       {
-        name: "Eden Hazard (2022)", ovr: 69, pos: "EXT", icon: "🍔", isTroll: true,
-        clue: "Fichaje galáctico de más de 100 millones en España...",
-        tags: ["¿Estrella?", "LaLiga"]
+        pos: "POR",
+        silhouetteImg: "img/karius.jpg",
+        clue: "Silueta oscura: titular en final europea...",
+        tags: ["Silueta", "Portería"],
+        real: { name: "Iker Casillas", ovr: 92, img: "img/casillas.jpg", isTroll: false },
+        troll: { name: "Loris Karius", ovr: 64, img: "img/karius.jpg", isTroll: true }
       },
       {
-        name: "Lionel Messi", ovr: 93, pos: "DEL", icon: "🐐", isTroll: false,
-        clue: "Zurda mágica, campeón del mundo y 8 Balones de Oro",
-        tags: ["Leyenda", "Argentina"]
+        pos: "DFCI",
+        silhouetteImg: "img/maldini.jpg",
+        clue: "Silueta oscura: muralla defensiva... ¿o troleo?",
+        tags: ["Silueta", "Defensa"],
+        real: { name: "Paolo Maldini", ovr: 94, img: "img/maldini.jpg", isTroll: false },
+        troll: { name: "Harry Maguire", ovr: 67, img: "img/maguire.jpg", isTroll: true }
       },
       {
-        name: "Loris Karius (Final)", ovr: 64, pos: "POR", icon: "🧤", isTroll: true,
-        clue: "Fue titular en una final de UEFA Champions League...",
-        tags: ["Champions", "Portero"]
-      },
-      {
-        name: "Erling Haaland", ovr: 91, pos: "DEL", icon: "🤖", isTroll: false,
-        clue: "Máquina de goles nórdica que rompe récords en Premier",
-        tags: ["Goleador", "Noruega"]
-      },
-      {
-        name: "Mario Balotelli", ovr: 72, pos: "DEL", icon: "🎆", isTroll: true,
-        clue: "Delantero italiano que brilló en una Eurocopa inolvidable",
-        tags: ["Polémico", "Italia"]
+        pos: "MCD",
+        silhouetteImg: "img/busquets.jpg",
+        clue: "Silueta oscura: el reloj del mediocampo...",
+        tags: ["Silueta", "Mediocampo"],
+        real: { name: "Sergio Busquets", ovr: 89, img: "img/busquets.jpg", isTroll: false },
+        troll: { name: "Tiémoué Bakayoko", ovr: 66, img: "img/bakayoko.jpg", isTroll: true }
       }
     ];
+
+    function fallbackSvg(label) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect width="200" height="200" fill="#1b3a28"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#ffd54f" font-size="64">⚽</text><text x="50%" y="84%" dominant-baseline="middle" text-anchor="middle" fill="#f1f8f4" font-size="16" font-family="sans-serif">${label}</text></svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    function attachImageFallback(imgEl, label) {
+      imgEl.onerror = () => {
+        imgEl.onerror = null;
+        imgEl.src = fallbackSvg(label);
+      };
+    }
+
+    document.getElementById("start-img").src = "img/maradona.jpg";
+    attachImageFallback(document.getElementById("start-img"), "???");
 
     let state = {};
     let revealing = false;
@@ -572,15 +619,18 @@
     }
 
     function startGame(mode) {
+      const deck = shuffle(PLAYERS_POOL);
+      while (deck.length < 6) deck.push(PLAYERS_POOL[deck.length % PLAYERS_POOL.length]);
+
       state = {
         mode,
         round: 0,
         maxRounds: 6,
-        deck: shuffle(PLAYERS_POOL).slice(0, 6),
-        bid: 10,
+        deck: deck.slice(0, 6),
+        bid: 50,
         leader: null,
         turn: "p1",
-        budgets: { p1: 100, p2: 100 },
+        budgets: { p1: INITIAL_BUDGET, p2: INITIAL_BUDGET },
         squads: { p1: [], p2: [] }
       };
 
@@ -596,7 +646,7 @@
 
     function updateUI() {
       ["p1", "p2"].forEach(id => {
-        document.getElementById(`money-${id}`).textContent = `$${state.budgets[id]}M`;
+        document.getElementById(`money-${id}`).textContent = `$${state.budgets[id].toLocaleString("es-ES")}M`;
         document.getElementById(`count-${id}`).textContent = `${state.squads[id].length} jugadores`;
         const box = document.getElementById(`box-${id}`);
         box.classList.toggle("active-leader", state.leader === id);
@@ -613,17 +663,21 @@
         : "Sin ofertas todavía";
 
       const isBotTurn = state.mode === "bot" && state.turn === "p2";
-      document.getElementById("bid-5").disabled = revealing || isBotTurn || activeBudget < state.bid + 5;
-      document.getElementById("bid-10").disabled = revealing || isBotTurn || activeBudget < state.bid + 10;
-      document.getElementById("bid-20").disabled = revealing || isBotTurn || activeBudget < state.bid + 20;
+      document.getElementById("bid-25").disabled = revealing || isBotTurn || activeBudget < state.bid + 25;
+      document.getElementById("bid-50").disabled = revealing || isBotTurn || activeBudget < state.bid + 50;
+      document.getElementById("bid-100").disabled = revealing || isBotTurn || activeBudget < state.bid + 100;
     }
 
     function nextRound() {
       if (state.round >= state.maxRounds) return endGame();
 
       revealing = false;
-      const p = state.deck[state.round];
-      state.bid = 10;
+      const cardData = state.deck[state.round];
+      const posLabel = POS_LABELS[cardData.pos] || cardData.pos;
+      const isTrollOutcome = Math.random() < TROLL_CHANCE;
+      cardData.activeOutcome = isTrollOutcome ? cardData.troll : cardData.real;
+
+      state.bid = 50;
       state.leader = null;
       state.turn = state.round % 2 === 0 ? "p1" : "p2";
 
@@ -631,22 +685,23 @@
       card.classList.remove("troll-reveal", "crack-reveal");
 
       const visual = document.getElementById("player-visual");
-      visual.textContent = p.icon;
       visual.classList.add("hidden-silhouette");
+      attachImageFallback(visual, posLabel);
+      visual.src = cardData.silhouetteImg;
 
       document.getElementById("player-name").textContent = "???";
       document.getElementById("player-ovr").textContent = "OVR ??";
       document.getElementById("round-text").textContent = `Ronda ${state.round + 1} / ${state.maxRounds}`;
-      document.getElementById("player-clue").textContent = `"${p.clue}"`;
+      document.getElementById("player-clue").textContent = `"${cardData.clue}"`;
       document.getElementById("player-tags").innerHTML =
-        `<span class="tag">${p.pos}</span>` + p.tags.map(t => `<span class="tag">${t}</span>`).join("");
+        `<span class="tag pos-highlight">${posLabel}</span>` +
+        cardData.tags.map(t => `<span class="tag">${t}</span>`).join("");
 
       updateUI();
-      setLog(`¡Nueva carta misteriosa! Abre la puja ${state.turn === "p1" ? "Jugador 1" : (state.mode === "2p" ? "Jugador 2" : "Bot")}.`);
+      const opener = state.turn === "p1" ? "Jugador 1" : (state.mode === "2p" ? "Jugador 2" : "Bot");
+      setLog(`¡Subasta de ${posLabel}! Abre la puja ${opener}.`);
 
-      if (state.mode === "bot" && state.turn === "p2") {
-        setTimeout(botDecision, 1000);
-      }
+      if (state.mode === "bot" && state.turn === "p2") setTimeout(botDecision, 1000);
     }
 
     function makeBid(inc) {
@@ -662,9 +717,7 @@
       setLog(`${actor} subió la puja a $${newBid}M 🔥`);
       updateUI();
 
-      if (state.mode === "bot" && state.turn === "p2") {
-        setTimeout(botDecision, 1100);
-      }
+      if (state.mode === "bot" && state.turn === "p2") setTimeout(botDecision, 1100);
     }
 
     function passTurn() {
@@ -682,39 +735,58 @@
     function botDecision() {
       if (revealing || state.turn !== "p2" || state.mode !== "bot") return;
       const budget = state.budgets.p2;
-      const canBid = budget >= state.bid + 5;
-
-      const maxBotBid = 25 + Math.floor(Math.random() * 20);
-      if (canBid && state.bid < maxBotBid && Math.random() > 0.3) {
-        const inc = (budget >= state.bid + 10 && Math.random() > 0.5) ? 10 : 5;
+      const maxBotBid = 350 + Math.floor(Math.random() * 250);
+      if (budget >= state.bid + 25 && state.bid < maxBotBid && Math.random() > 0.35) {
+        const inc = (budget >= state.bid + 50 && Math.random() > 0.5) ? 50 : 25;
         makeBid(inc);
       } else {
         passTurn();
       }
     }
 
+    function assignWinnerToLineup(winner, pos, playerName) {
+      const toggle = document.getElementById("auto-assign-toggle");
+      if (!toggle || !toggle.checked) return;
+
+      const input = document.querySelector(`#pitch-${winner} input[data-pos="${pos}"]`);
+      if (!input) return;
+
+      input.value = playerName;
+      const saved = JSON.parse(localStorage.getItem("subasta_lineups") || "{}");
+      saved[`${winner}_${pos}`] = playerName;
+      localStorage.setItem("subasta_lineups", JSON.stringify(saved));
+      switchLineup(winner);
+    }
+
     function revealCard() {
       revealing = true;
-      const p = state.deck[state.round];
+      const cardData = state.deck[state.round];
+      const posLabel = POS_LABELS[cardData.pos] || cardData.pos;
+      const outcome = cardData.activeOutcome;
       const winner = state.leader;
 
       if (winner) {
         state.budgets[winner] -= state.bid;
-        state.squads[winner].push(p);
+        state.squads[winner].push({ ...outcome, pos: cardData.pos });
+        assignWinnerToLineup(winner, cardData.pos, outcome.name);
       }
 
       const card = document.getElementById("mystery-card");
       const visual = document.getElementById("player-visual");
       visual.classList.remove("hidden-silhouette");
-      document.getElementById("player-name").textContent = p.name;
-      document.getElementById("player-ovr").textContent = `OVR ${p.ovr}`;
+      attachImageFallback(visual, outcome.name);
+      visual.src = outcome.img;
 
-      if (p.isTroll) {
+      document.getElementById("player-name").textContent = outcome.name;
+      document.getElementById("player-ovr").textContent = `OVR ${outcome.ovr}`;
+
+      const winnerLabel = winner === "p1" ? "JUGADOR 1" : (state.mode === "2p" ? "JUGADOR 2" : "BOT");
+      if (outcome.isTroll) {
         card.classList.add("troll-reveal");
-        setLog(`😂 ¡TROLEO! Era ${p.name} (OVR ${p.ovr}). Se lo llevó ${winner === "p1" ? "JUGADOR 1" : (state.mode === "2p" ? "JUGADOR 2" : "BOT")} por $${state.bid}M.`);
+        setLog(`😂 ¡TROLEO (${posLabel})! Era ${outcome.name} (OVR ${outcome.ovr}). Se lo llevó ${winnerLabel} por $${state.bid}M.`);
       } else {
         card.classList.add("crack-reveal");
-        setLog(`🔥 ¡CRACK! Era ${p.name} (OVR ${p.ovr}). ¡Buen fichaje por $${state.bid}M!`);
+        setLog(`🔥 ¡CRACK (${posLabel})! Era ${outcome.name} (OVR ${outcome.ovr}). ¡Fichaje de ${winnerLabel} por $${state.bid}M!`);
       }
 
       updateUI();
@@ -741,7 +813,7 @@
         <div>
           <strong>${r.name}</strong> — ${r.score} pts OVR<br/>
           <small style="color: var(--muted);">
-            ${r.squad.length ? r.squad.map(p => `${p.name} (${p.ovr})`).join(", ") : "Sin fichajes"}
+            ${r.squad.length ? r.squad.map(p => `${p.name} (${POS_LABELS[p.pos] || p.pos}, ${p.ovr})`).join(", ") : "Sin fichajes"}
           </small>
         </div>
       `).join("");
@@ -753,7 +825,6 @@
       document.getElementById("game-log").textContent = msg;
     }
 
-    // ---- Lógica de la canchita 4-3-3 editable ----
     let activeLineupTeam = "p1";
 
     function switchLineup(team) {
